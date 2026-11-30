@@ -1,0 +1,45 @@
+================================================================================
+ALGORITHM: THE "DATA WRANGLER" ANALYTICS TOOL
+================================================================================
+Author: Avadhut Thakare (PRN: 2126UMLM1174)
+Course: Introduction to Programming and Data Structures (26UAMES101)
+
+Step 1: START
+Step 2: Initialize multi-line raw string `raw_data` containing messy user records 
+        (name, email, age) separated by newlines and commas.
+Step 3: STRING CLEANING & PARSING
+        3.1 Split `raw_data` by newline ("\n") into a list `lines`.
+        3.2 Initialize an empty list `cleaned_data`.
+        3.3 For each `line` in `lines`:
+            a. Strip leading/trailing whitespace.
+            b. If `line` is non-empty:
+               - Split `line` by comma (",") into `parts`.
+               - Clean `name` = parts[0].strip().title()
+               - Clean `email` = parts[1].strip().lower()
+               - Clean `age` = int(parts[2].strip())
+               - Append tuple `(name, email, age)` to `cleaned_data`.
+Step 4: LIST PROCESSING
+        4.1 Extract `user_names` using list comprehension: `[user[0] for user in cleaned_data]`.
+        4.2 Demonstrate list mutations: `append("Sahil")`, `remove("Sahil")`, and `sort()`.
+        4.3 Filter `valid_email_users` using list comprehension where `"@"` is in `user[1]`.
+Step 5: TUPLE CONFIGURATION
+        5.1 Define immutable configuration tuple `CONFIG = (200, "Student", "v2.0")`.
+        5.2 Unpack `CONFIG` into `max_users`, `default_role`, and `version`.
+        5.3 Demonstrate `.count("Python")` on `sample_tuple = ("Python", "AI", "Python", "ML")`.
+Step 6: SET OPERATIONS (DOMAIN ANALYSIS)
+        6.1 Extract unique email domains using set comprehension: 
+            `{user[1].split("@")[1] for user in cleaned_data if "@" in user[1]}`.
+        6.2 Define `banned_domains = {"spam.com", "fake.com"}`.
+        6.3 Compute `banned_found` via set intersection (`email_domains.intersection(banned_domains)`).
+        6.4 Compute `safe_domains` via set difference (`email_domains.difference(banned_domains)`).
+Step 7: DICTIONARY PROCESSING & CATEGORIZATION
+        7.1 Initialize `user_ages = {}` and map each `name` to `age` (deduplicating keys automatically).
+        7.2 Create boolean dictionary `age_category` using dictionary comprehension:
+            `{name: age > 25 for name, age in user_ages.items()}`.
+Step 8: FINAL SUMMARY & STATISTICAL REPORT
+        8.1 Iterate through `age_category` and classify each user as "Over 25" or "25 or Under".
+        8.2 Print formatted user summary rows.
+        8.3 Compute and display summary counts: Total Records, Unique Users, Users With Valid Emails,
+            Unique Email Domains, and Banned Domains Found.
+Step 9: STOP
+================================================================================
