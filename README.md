@@ -1,6 +1,7 @@
 # UNIT-2-PYTHON-PROJECT
 Data Wrangler is a Python tool that cleans and analyzes messy user data. It uses strings, lists, tuples, sets, and dictionaries to format names and emails, organize records, find duplicates, check valid emails, detect banned domains, categorize ages, and generate a statistical summary. It demonstrates core Python data-handling skills
-
+**TWO PROJECT IN THIS UNIT 2:DATA WRANGLER ANALYTICS TOOL
+2.2 SMART LIBRARY MANAGEMENT SYSTEM 
 PROJECT TITLE: THE "DATA WRANGLER" ANALYTICS TOOL
 Author: Avadhut Thakare
 PRN: 2126UMLM1174
