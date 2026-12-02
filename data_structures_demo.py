@@ -1,44 +1,54 @@
 """
-Part 2: Data Structure Methods Demonstration (data_structures_demo.py)
-Unit 2: Data Structures and Collection Management
-Student: Avadhut Shivaji Thakare | PRN: 2126umlm1174 | Institution: Sanjivani University
-Course: 26UAMES101
+Standalone Verification & Edge-Case Demonstration Script
+The "Data Wrangler" Analytics Tool Mini-Project
+Student: Avadhut Shivaji Thakare | PRN: 2126umlm1174
+Institution: Sanjivani University | Course: 26UAMES101
 """
 
-# 1. STRINGS: Cleaning and validating text data
-raw_title = "  the pragmatic programmer  "
-clean_title = raw_title.strip().title()
-isbn_str = "978-0-13-595705-9"
-is_valid = isbn_str.replace("-", "").isdigit()
-print(f"1. String Demo -> Title: '{clean_title}' | Valid ISBN: {is_valid}")
+from data_wrangler import (
+    SYSTEM_CONFIG,
+    RAW_USER_DATA,
+    initialize_config,
+    parse_raw_users,
+    process_user_lists,
+    analyze_email_domains,
+    build_user_summaries,
+)
 
-# 2. LISTS: Adding, inserting, and sorting an ordered book shelf
-shelf_books = ["1984", "Dune", "Emma"]
-shelf_books.append("Atomic Habits")
-shelf_books.insert(1, "Sapiens")
-shelf_books.sort()
-print(f"2. List Demo -> Sorted Shelf: {shelf_books}")
 
-# 3. TUPLES: Packing and unpacking immutable publication records
-isbn_tuple = ("978", "0135957059")
-pub_details = (2019, "20th Anniversary Edition", "Addison-Wesley")
-prefix, code = isbn_tuple
-print(f"3. Tuple Demo -> Prefix: {prefix}, Code: {code}, Year: {pub_details[0]}")
+def verify_pipeline() -> None:
+    # 1. Verify Tuple immutability & unpacking
+    max_rec, role, version = initialize_config(SYSTEM_CONFIG)
+    assert (max_rec, role, version) == (100, "Guest", "v1.2")
 
-# 4. SETS: Finding common and distinct readers using set operations
-fiction_readers = {"Avadhut", "Rohan", "Sneha"}
-tech_readers = {"Avadhut", "Priya", "Karan"}
-print(f"4. Set Demo -> All Readers (Union): {fiction_readers | tech_readers}")
-print(f"               Both Genres (Intersection): {fiction_readers & tech_readers}")
-print(f"               Only Fiction (Difference): {fiction_readers - tech_readers}")
+    # 2. Verify string parsing & deduplication (Alice duplicate removed)
+    records = parse_raw_users(RAW_USER_DATA, max_records=max_rec)
+    assert len(records) == 8, f"Expected 8 unique records, got {len(records)}"
 
-# 5. DICTIONARIES: Storing and updating labelled book fields
-book_record = {
-    "book_id": "B201",
-    "title": clean_title,
-    "author": "Andrew Hunt & David Thomas",
-    "category": "Programming",
-    "available": True
-}
-book_record.update({"available": False, "borrower": "Avadhut"})
-print(f"5. Dict Demo -> {book_record.get('title')} | Available: {book_record['available']}")
+    # 3. Verify list comprehension filtering invalid/blank emails (Diana & Henry excluded)
+    all_names, valid_email_names = process_user_lists(records)
+    assert len(all_names) == 8
+    assert "Diana" not in valid_email_names
+    assert "Henry" not in valid_email_names
+    assert len(valid_email_names) == 6
+
+    # 4. Verify set intersection and difference for domain filtering
+    unique_domains, flagged, trusted = analyze_email_domains(records)
+    assert flagged == {"spamdomain.org", "tempmail.net"}
+    assert trusted == {"gmail.com", "mail.com", "yahoo.com"}
+
+    # 5. Verify final dictionaries and over-25 categorization
+    age_map, over_25_map = build_user_summaries(records, trusted)
+    assert age_map == {"Alice": 28, "Bob": 24, "Charlie": 31, "Frank": 25}
+    assert over_25_map == {
+        "Alice": True,
+        "Bob": False,
+        "Charlie": True,
+        "Frank": False,
+    }
+
+    print("\n[ALL VERIFICATION ASSERTIONS PASSED SUCCESSFULLY]")
+
+
+if __name__ == "__main__":
+    verify_pipeline()

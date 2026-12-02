@@ -1,23 +1,51 @@
-# 7. Testing and Debugging Report
+# 7. Testing & Debugging Report
 
-## 7.1 Test Case Matrix
+## Test Matrix (12 Cases)
 
-| # | Test Action | Input | Expected Result | Actual Result |
+| # | Test Case Action | Test Input | Expected Result | Actual Result |
 |---|---|---|---|---|
-| 1 | Generate initial summary report | `generate_summary_report()` | Total: 4, Available: 3, Borrowed: 1, Value: INR 2,699.00 | Pass – exact metrics computed |
-| 2 | Add new valid book (`B1005`) | `"B1005"`, `"clean code"`, `"robert c. martin"`, `1450.00` | Normalized to `"Clean Code"`, added to `library`, returns `True` | Pass – added & formatted |
-| 3 | Attempt duplicate Book ID | `"B1001"` (or `"b1001"`) | `[ERROR] Book ID B1001 already exists.`, returns `False` | Pass – duplicate rejected |
-| 4 | Validate valid 13-digit ISBN | `"978-0-13-595705-9"` | Returns `True` | Pass – hyphens stripped & verified |
-| 5 | Validate invalid ISBN length | `"978-12345"` | Returns `False` | Pass – rejected non-13-digit string |
-| 6 | Case-insensitive title search (hit) | `"dune"` | Displays `ID: B1002 | Dune by Frank Herbert [Available]` | Pass – matched `"Dune"` |
-| 7 | Case-insensitive title search (miss) | `"quantum"` | Prints `"Book Not Found."` and returns `[]` | Pass – handled cleanly |
-| 8 | Update book status to borrowed | `"B1001"`, `False` | `available` updated to `False`, returns `True` | Pass – status toggled |
-| 9 | Update status for unknown ID | `"B9999"`, `True` | Prints `"Book Not Found."` and returns `False` | Pass – handled cleanly |
-| 10 | Deduplicate categories using Set | `get_unique_categories()` | `{'Fiction', 'Sci-Fi', 'Programming'}` (no duplicate `'Fiction'`) | Pass – set deduplicated |
-| 11 | Sort titles alphabetically | `sort_books_alphabetically()` | `['1984', 'Clean Code', 'Dune', 'Python Crash Course', 'The Great Gatsby']` | Pass – sorted list returned |
-| 12 | Run data structures demo script | `python data_structures_demo.py` | Demonstrates String, List, Tuple, Set, and Dict operations | Pass – all 5 demos verified |
+| 1 | Tuple Unpacking Verification | `initialize_config(SYSTEM_CONFIG)` | Unpacks `(100, "Guest", "v1.2")` cleanly | Pass — exact values unpacked |
+| 2 | Tuple `.count()` & `.index()` | `SYSTEM_CONFIG.count("Guest")`, `.index("v1.2")` | Returns `2` and `2` | Pass — tuple methods verified |
+| 3 | Whitespace & Case Normalization | `"  ALICE , alice@gmail.com , 28 "` | Name `"Alice"`, email `"alice@gmail.com"` | Pass — `.strip()`, `.title()`, `.lower()` verified |
+| 4 | Duplicate Record Removal | Second `"ALICE , alice@gmail.com , 28"` row | Skipped via `seen_records` set check | Pass — duplicate eliminated |
+| 5 | Invalid Email Filtering | `"diana , invalid_email_format , 22"` | Excluded from `valid_email_users` list | Pass — list comprehension filtered |
+| 6 | Blank Email Filtering | `"henry ,   , 34"` | Excluded from `valid_email_users` list | Pass — empty email rejected |
+| 7 | List Mutation Methods | `.append("Zara")`, `.sort()`, `.remove("Zara")` | Mutates and restores sorted list accurately | Pass — all 3 list methods verified |
+| 8 | Unique Domain Extraction | Valid emails across dataset | Extracts `{'gmail.com', 'mail.com', 'yahoo.com', 'spamdomain.org', 'tempmail.net'}` | Pass — deduplicated set created |
+| 9 | Banned Domain Intersection | `unique_domains.intersection(banned_domains)` | Identifies `{'spamdomain.org', 'tempmail.net'}` | Pass — banned domains flagged |
+| 10 | Trusted Domain Difference | `unique_domains.difference(banned_domains)` | Retains `{'gmail.com', 'mail.com', 'yahoo.com'}` | Pass — trusted domains isolated |
+| 11 | Over-25 Dictionary Comprehension | `{name: (age > 25) ...}` on verified users | `Alice: True, Bob: False, Charlie: True, Frank: False` | Pass — boundary `25` mapped to `False` |
+| 12 | End-to-End Verification Script | Run `python data_structures_demo.py` | Passes all assertions with exit code `0` | Pass — zero runtime errors |
 
-## 7.2 Errors Identified and Fixed During Development
-1. **Case-sensitive duplicate ID bypass:** Adding `"b1001"` alongside `"B1001"` initially bypassed duplicate detection – fixed by normalizing IDs with `.strip().upper()` before comparison.
-2. **Accidental mutation of ISBN digits:** Storing ISBN as a list allowed accidental index overwrites – fixed by storing ISBN as a 2-element immutable `tuple` (`("978", "0441172719")`).
-3. **Duplicate category inflation in reports:** Counting categories directly from `library` double-counted `'Fiction'` – fixed using a `set` comprehension (`{book["category"] for book in library}`).
+## Sample Console Verification Output
+
+```text
+====================================================================
+SECTION 1: SYSTEM CONFIGURATION (TUPLES & UNPACKING)
+====================================================================
+Raw Configuration Tuple : (100, 'Guest', 'v1.2', 'Guest')
+Unpacked Max Records    : 100
+Unpacked Default Role   : Guest
+Unpacked App Version    : v1.2
+Count of 'Guest' Role   : 2
+Index of 'v1.2'         : 2
+
+====================================================================
+SECTION 5: DICTIONARIES, COMPREHENSIONS & .items() SUMMARY
+====================================================================
+Verified User-Age Mapping : {'Alice': 28, 'Bob': 24, 'Charlie': 31, 'Frank': 25}
+Over-25 Category Mapping  : {'Alice': True, 'Bob': False, 'Charlie': True, 'Frank': False}
+
+--- Final Formatted User Statistical Report ---
+User: Alice      | Age: 28  | Over 25: True  | Senior Tier (>25)
+User: Bob        | Age: 24  | Over 25: False | Standard Tier (<=25)
+User: Charlie    | Age: 31  | Over 25: True  | Senior Tier (>25)
+User: Frank      | Age: 25  | Over 25: False | Standard Tier (<=25)
+
+Total Verified Users: 4 | Average Age: 27.00 years
+```
+
+## Errors Identified & Resolved During Development
+1. **Strict Inequality on Age Threshold (`age > 25`):** Users aged exactly `25` (such as `Frank`) must evaluate to `False` per the requirement ("`True` if they are over 25, or `False` otherwise"). Verified `age > 25` rather than `age >= 25`.
+2. **Malformed Email Domain Splitting:** Calling `email.split("@")[1]` directly on entries without `@` (like `"invalid_email_format"` or blank strings) raises `IndexError`. Resolved by guarding domain extraction with `"@" in email and "." in email.split("@")[-1]`.
+3. **Duplicate Rows Before Domain Filtering:** Duplicate raw lines with extra spaces (e.g., `"  ALICE , alice@gmail.com , 28 "`) would bypass raw string comparison. Normalized fields first and checked canonical `(clean_name, clean_email, clean_age)` tuples against `seen_records`.

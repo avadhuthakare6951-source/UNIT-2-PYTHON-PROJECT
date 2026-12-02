@@ -1,15 +1,14 @@
 # 2. Software Requirement Specification (SRS)
 
 ## 2.1 Functional Requirements
-1. **Master Catalogue Storage:** Store book records in a dynamic `list` of `dict` objects containing `book_id`, `title`, `author`, `publisher`, `category`, immutable `isbn` (`tuple`), `available` (`bool`), `price` (`float`), and `shelf_number` (`str`).
-2. **ISBN Validation:** Verify via `validate_isbn()` that cleaned ISBN strings contain exactly 13 numeric digits.
-3. **Add Unique Book (`add_book`):** Normalize IDs (`strip().upper()`), reject duplicate `book_id` entries, format title/author/category strings, and append new records.
-4. **Case-Insensitive Search (`search_by_title`):** Match substrings regardless of letter casing and display availability status (`Available` or `Borrowed`).
-5. **Status Update (`update_book_status`):** Toggle `available` status (`True`/`False`) for valid Book IDs.
-6. **Analytics & Reporting (`generate_summary_report`):** Compute total, available, and borrowed book counts, deduplicated categories and authors via `set` comprehensions, alphabetically sorted titles via `list.sort()`, and total INR catalogue valuation.
+1. **Strings and String Methods:** The system shall ingest a raw multi-line user dataset and clean whitespace, casing, and field delimiters using `.strip()`, `.split()`, `.lower()`, and `.title()`.
+2. **Lists and Comprehensions:** The system shall store cleaned user names in a `list`, generate a filtered `list` of users with valid email addresses via a List Comprehension, and demonstrate `.append()`, `.sort()`, and `.remove()`.
+3. **Tuples and Unpacking:** The system shall define an immutable `tuple` (`SYSTEM_CONFIG`) for system parameters, unpack its values into distinct variables, and demonstrate `.count()` and `.index()`.
+4. **Sets and Set Operations:** The system shall extract unique email domains into a `set` and compare them against a `banned_domains` set using `.intersection()` and `.difference()`.
+5. **Dictionaries and Comprehensions:** The system shall build a `dict` mapping cleaned user names to integer ages, derive a boolean categorization `dict` (`age > 25`) via Dictionary Comprehension, and iterate through `.items()` to print a formatted statistical summary.
+6. **Terminal Deliverable:** Executing `python data_wrangler.py` shall print clearly labeled sections for every processing stage.
 
 ## 2.2 Non-Functional Requirements
-- **Data Integrity:** Immutable tuples protect ISBN identifiers; uppercase normalization prevents duplicate ID bypasses.
-- **Accuracy:** Set deduplication guarantees accurate unique category and author counts.
-- **Modularity:** Clear separation between data store, string validation, CRUD functions, analytics, and verification tests.
-- **Maintainability:** Well-documented functions with inline comments explaining data structure choices.
+- **Zero External Dependencies:** Implemented strictly with standard Python 3.8+ built-in data types (`str`, `list`, `tuple`, `set`, `dict`).
+- **Data Integrity:** Duplicate records, malformed emails, and banned domains are deterministically filtered before generating final user summaries.
+- **Readability & Maintainability:** Each data structure stage is encapsulated in a dedicated, type-annotated function with clear terminal section headers.
