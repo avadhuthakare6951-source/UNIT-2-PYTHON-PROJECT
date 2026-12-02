@@ -50,3 +50,32 @@ Outputs an executive statistical summary reporting Total Records (7), Unique Use
 ========================================================================
 4. KEY OUTCOMES & SIGNIFICANCE
 This project illustrates a complete Extract-Transform-Load (ETL) micro-pipeline in pure Python. By selecting the optimal data structure for each stage—tuples for fixed records, lists for ordered transformations, sets for uniqueness and membership testing, and dictionaries for fast key-value lookups—the script achieves high readability, data integrity, and computational
+
+# Smart Library Management System (Unit 2)
+
+**Student:** Avadhut Shivaji Thakare | **PRN:** 2126umlm1174  
+**Institution:** Sanjivani University | **Course:** 26UAMES101  
+**Module:** Unit 2 – Data Structures and Collection Management
+
+## Overview
+A modular Python implementation of a **Smart Library Management System** demonstrating the practical use of all five built-in Python data structures (`list`, `dict`, `tuple`, `set`, `str`) for catalogue management, 13-digit ISBN validation, duplicate prevention, case-insensitive title search, and collection analytics.
+UNIT 2: MINI PROJECT
+Smart_Library_Management_System_Unit2
+├── smart_library_system.py         # Main application with CRUD & analytics
+├── data_structures_demo.py         # Standalone demo of String, List, Tuple, Set & Dict
+├── docs/
+│   ├── problem_statement.md        # Section 1: Business Problem Statement
+│   ├── requirements.md             # Section 2: Software Requirement Specification
+│   ├── algorithms.md               # Section 3: Step-by-step Algorithm Design
+│   ├── flowcharts/
+│   │   └── library_flowcharts.md   # Section 4: Structured Flowcharts
+│   └── pseudocode.md               # Section 5: Formal Pseudocode
+├── tests/
+│   └── test_cases.md               # Section 7: Testing & Debugging Report
+└── README.md                       # Repository Overview & Setup Guide
+```
+## How to Run
+```bash
+python smart_library_system.py
+python data_structures_demo.py
+```
